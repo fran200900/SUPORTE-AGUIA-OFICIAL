@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SUPORTE ÁGUIA OFICIAL</title>
+  <meta name="description" content="Acesse a Águia Oficial e confira nossos canais de suporte e parceiros.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://suporte.bancaaguiaoficial.com.br/">
+  <link rel="icon" type="image/png" href="aguia.png">
+
+  <meta name="theme-color" content="#071b12">
+  <meta property="og:title" content="SUPORTE ÁGUIA OFICIAL">
+  <meta property="og:description" content="Acesse a Águia Oficial e confira nossos canais de suporte.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://suporte.bancaaguiaoficial.com.br/">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #071b12;
+    }
+
+    /* IFRAME EM TELA CHEIA */
+    .site-frame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      z-index: 1;
+      background: #fff;
+    }
+
+    /* BOTÃO FLUTUANTE */
+    .menu-toggle {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 9999;
+      width: 58px;
+      height: 58px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 18px;
+      background: linear-gradient(145deg, #d9b65b, #a77a22);
+      color: #102015;
+      font-size: 27px;
+      cursor: pointer;
+      box-shadow: 0 8px 30px rgba(0,0,0,.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: .25s;
+    }
+
+    .menu-toggle:hover {
+      transform: scale(1.06);
+    }
+
+    /* CARD FLUTUANTE */
+    .floating-card {
+      position: fixed;
+      z-index: 9998;
+      top: 88px;
+      right: 18px;
+      width: min(350px, calc(100vw - 36px));
+      max-height: calc(100vh - 110px);
+      overflow-y: auto;
+      padding: 22px;
+      border: 1px solid rgba(220,185,95,.45);
+      border-radius: 22px;
+      background: linear-gradient(155deg, #10291d, #07170f);
+      color: #fff;
+      box-shadow: 0 15px 55px rgba(0,0,0,.5);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px) scale(.97);
+      transition: .25s ease;
+    }
+
+    .floating-card.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .brand {
+      color: #e6c36d;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: .7px;
+    }
+
+    .close-card {
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    .section-title {
+      color: #e6c36d;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 19px 0 10px;
+    }
+
+    .menu-button {
+      display: block;
+      width: 100%;
+      padding: 14px 15px;
+      margin-bottom: 9px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      background: rgba(255,255,255,.07);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .menu-button:hover {
+      background: rgba(218,183,91,.17);
+      border-color: #d9b65b;
+    }
+
+    .menu-button.primary {
+      background: linear-gradient(135deg, #e2c16e, #b68a35);
+      color: #102015;
+      border: none;
+      text-align: center;
+      font-weight: 900;
+    }
+
+    .menu-button.partner {
+      background: linear-gradient(135deg, #174b31, #0c3020);
+      border-color: rgba(105,190,130,.35);
+      text-align: center;
+    }
+
+    .menu-button small {
+      display: block;
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 400;
+      opacity: .75;
+    }
+
+    .menu-content {
+      display: none;
+    }
+
+    .menu-content.active {
+      display: block;
+    }
+
+    .lottery-select {
+      width: 100%;
+      padding: 13px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(230,195,109,.4);
+      border-radius: 10px;
+      background: #10291d;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .number {
+      padding: 11px 5px;
+      border-radius: 9px;
+      background: rgba(230,195,109,.12);
+      border: 1px solid rgba(230,195,109,.25);
+      color: #f1d68f;
+      font-weight: 900;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .animal-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .animal {
+      padding: 10px;
+      border-radius: 9px;
+      background: rgba(255,255,255,.06);
+      font-size: 12px;
+      color: #fff;
+    }
+
+    .animal strong {
+      display: block;
+      color: #e6c36d;
+      margin-bottom: 3px;
+    }
+
+    .notice {
+      margin-top: 15px;
+      color: rgba(255,255,255,.55);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 480px) {
+      .menu-toggle {
+        top: 12px;
+        right: 12px;
+        width: 52px;
+        height: 52px;
+      }
+
+      .floating-card {
+        top: 74px;
+        right: 12px;
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 88px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SITE EXTERNO OCUPANDO TODO O FUNDO -->
+  <iframe
+    class="site-frame"
+    src="https://app.aguiaoficial.vip/XvrHVdt2"
+    title="Águia Oficial"
+    allow="clipboard-read; clipboard-write; fullscreen"
+    allowfullscreen>
+  </iframe>
+
+  <!-- BOTÃO FLUTUANTE -->
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+    ☰
+  </button>
+
+  <!-- CARD FLUTUANTE -->
+  <div class="floating-card" id="floatingCard">
+
+    <div class="card-header">
+      <div class="brand">🦅 ÁGUIA OFICIAL</div>
+      <button class="close-card" id="closeCard" aria-label="Fechar menu">×</button>
+    </div>
+
+    <div id="homeMenu" class="menu-content active">
+      <div class="section-title">Acesso principal</div>
+
+      <a class="menu-button primary"
+         href="https://aguiaoficial.net"
+         target="_blank"
+         rel="noopener noreferrer">
+        ACESSAR ÁGUIA OFICIAL
+      </a>
+
+      <div class="section-title">Parceiros</div>
+
+      <a class="menu-button partner"
+         href="https://acertosonline.com.br/"
+         target="_blank"
+         rel="noopener noreferrer">
+        ACERTOS ONLINE
+        <small>Acesse nosso site parceiro</small>
+      </a>
+
+      <div class="section-title">Outras seções</div>
+
+      <button class="menu-button" onclick="showSection('palpites')">
+        🎯 Palpites do dia
+      </button>
+
+      <button class="menu-button" onclick="showSection('animais')">
+        🐾 Os 25 animais
+      </button>
+
+      <button class="menu-button" onclick="showSection('suporte')">
+        💬 Suporte e informações
+      </button>
+    </div>
+
+    <!-- PALPITES -->
+    <div id="palpites" class="menu-content">
+      <button class="menu-button" onclick="showSection('homeMenu')">← Voltar ao menu</button>
+
+      <div class="section-title">Palpites do dia</div>
+
+      <select class="lottery-select" id="lotterySelect">
+        <option value="RIO">RIO</option>
+        <option value="LOOK">LOOK</option>
+        <option value="BAHIA">BAHIA</option>
+        <option value="LOTEP">LOTEP</option>
+        <option value="NACIONAL">NACIONAL</option>
+      </select>
+
+      <div class="numbers-grid" id="numbersGrid"></div>
+
+      <p class="notice">
+        Números gerados aleatoriamente para entretenimento. Não representam resultados oficiais,
+        previsões ou garantia de premiação.
+      </p>
+    </div>
+
+    <!-- ANIMAIS -->
+    <div id="animais" class="menu-content">
+      <button class="menu-button" onclick="showSection('homeMenu')">← Voltar ao menu</button>
+
+      <div class="section-title">Os 25 animais</div>
+      <div class="animal-list" id="animalList"></div>
+
+      <p class="notice">
+        Tabela informativa de grupos e dezenas.
+      </p>
+    </div>
+
+    <!-- SUPORTE -->
+    <div id="suporte" class="menu-content">
+      <button class="menu-button" onclick="showSection('homeMenu')">← Voltar ao menu</button>
+
+      <div class="section-title">Suporte e informações</div>
+
+      <p style="font-size:13px;line-height:1.7;color:#ddd">
+        Bem-vindo ao espaço de suporte da Águia Oficial. Utilize o acesso principal para entrar
+        na plataforma e o botão de parceiro para visitar o Acertos Online.
+      </p>
+
+      <a class="menu-button primary"
+         href="https://aguiaoficial.net"
+         target="_blank"
+         rel="noopener noreferrer">
+        ACESSAR ÁGUIA OFICIAL
+      </a>
+
+      <a class="menu-button partner"
+         href="https://acertosonline.com.br/"
+         target="_blank"
+         rel="noopener noreferrer">
+        VISITAR ACERTOS ONLINE
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    const toggle = document.getElementById("menuToggle");
+    const card = document.getElementById("floatingCard");
+    const close = document.getElementById("closeCard");
+
+    function setMenu(open) {
+      card.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    }
+
+    toggle.addEventListener("click", () => {
+      setMenu(!card.classList.contains("open"));
+    });
+
+    close.addEventListener("click", () => setMenu(false));
+
+    function showSection(id) {
+      document.querySelectorAll(".menu-content").forEach(section => {
+        section.classList.remove("active");
+      });
+
+      document.getElementById(id).classList.add("active");
+    }
+
+    // PALPITES DIÁRIOS
+    const lotterySelect = document.getElementById("lotterySelect");
+    const numbersGrid = document.getElementById("numbersGrid");
+
+    function todayKey() {
+      const d = new Date();
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function generateNumbers() {
+      const numbers = new Set();
+
+      while (numbers.size < 20) {
+        numbers.add(String(Math.floor(Math.random() * 10000)).padStart(4, "0"));
+      }
+
+      return [...numbers];
+    }
+
+    function getNumbers(lottery) {
+      const key = `aguia_palpites_${todayKey()}_${lottery}`;
+      let saved = localStorage.getItem(key);
+
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length === 20) return parsed;
+        } catch (e) {}
+      }
+
+      const numbers = generateNumbers();
+      localStorage.setItem(key, JSON.stringify(numbers));
+      return numbers;
+    }
+
+    function renderNumbers() {
+      const numbers = getNumbers(lotterySelect.value);
+      numbersGrid.innerHTML = "";
+
+      numbers.forEach(number => {
+        const item = document.createElement("div");
+        item.className = "number";
+        item.textContent = number;
+        numbersGrid.appendChild(item);
+      });
+    }
+
+    lotterySelect.addEventListener("change", renderNumbers);
+    renderNumbers();
+
+    // ATUALIZAÇÃO AUTOMÁTICA APÓS A VIRADA DO DIA
+    let currentDate = todayKey();
+
+    setInterval(() => {
+      if (todayKey() !== currentDate) {
+        currentDate = todayKey();
+        renderNumbers();
+      }
+    }, 30000);
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && todayKey() !== currentDate) {
+        currentDate = todayKey();
+        renderNumbers();
+      }
+    });
+
+    // TABELA DOS 25 ANIMAIS
+    const animals = [
+      ["01", "Avestruz", "01–04"],
+      ["02", "Águia", "05–08"],
+      ["03", "Burro", "09–12"],
+      ["04", "Borboleta", "13–16"],
+      ["05", "Cachorro", "17–20"],
+      ["06", "Cabra", "21–24"],
+      ["07", "Carneiro", "25–28"],
+      ["08", "Camelo", "29–32"],
+      ["09", "Cobra", "33–36"],
+      ["10", "Coelho", "37–40"],
+      ["11", "Cavalo", "41–44"],
+      ["12", "Elefante", "45–48"],
+      ["13", "Galo", "49–52"],
+      ["14", "Gato", "53–56"],
+      ["15", "Jacaré", "57–60"],
+      ["16", "Leão", "61–64"],
+      ["17", "Macaco", "65–68"],
+      ["18", "Porco", "69–72"],
+      ["19", "Pavão", "73–76"],
+      ["20", "Peru", "77–80"],
+      ["21", "Touro", "81–84"],
+      ["22", "Tigre", "85–88"],
+      ["23", "Urso", "89–92"],
+      ["24", "Veado", "93–96"],
+      ["25", "Vaca", "97–00"]
+    ];
+
+    const animalList = document.getElementById("animalList");
+
+    animals.forEach(([group, name, tens]) => {
+      const item = document.createElement("div");
+      item.className = "animal";
+
+      const strong = document.createElement("strong");
+      strong.textContent = `${group} - ${name}`;
+
+      const span = document.createElement("span");
+      span.textContent = `Dezenas: ${tens}`;
+
+      item.append(strong, span);
+      animalList.appendChild(item);
+    });
+  </script>
+
+</body>
+</html>
